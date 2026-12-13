@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HILShare: test your embedded code on five real dev boards</title>
+<meta name="description" content="Five dev boards on my desk, free for your GitHub Actions. Push Rust, C or C++ code, and it runs on all of them.">
+<link rel="canonical" href="https://hilshare.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hilshare.github.io/">
+<meta property="og:title" content="Five dev boards on my desk. Push your code, and it runs on all of them.">
+<meta property="og:description" content="Test your embedded Rust, C or C++ code on real hardware from GitHub Actions. Free.">
+<meta property="og:image" content="https://hilshare.github.io/boards.jpg">
+<meta property="og:image:alt" content="The Raspberry Pi 500, the USB hub and the five dev boards on my desk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%232457c5%22%2F%3E%3Cpath%20d%3D%22M4.5%203v10M11.5%203v10M4.5%208h7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --background: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1c2330;
+  --muted: #566072;
+  --border: #dde1e7;
+  --accent: #2457c5;
+  --button-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12161d;
+    --surface: #1b212b;
+    --text: #e6e9ef;
+    --muted: #a1abbb;
+    --border: #323b49;
+    --accent: #8fb4ff;
+    --button-text: #12161d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  max-width: 46rem;
+  background: var(--background);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.9rem; }
+nav strong { margin-right: auto; }
+h1 { margin: 2.5rem 0 1rem; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h2 { margin: 3rem 0 0.75rem; font-size: 1.35rem; line-height: 1.3; font-weight: 650; }
+p, ul, ol { margin: 0.75rem 0; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.35rem 0; }
+img { display: block; max-width: 100%; height: auto; margin: 1.25rem 0 0.5rem; border-radius: 8px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1.5rem 0 0.75rem; }
+.button { padding: 0.5rem 1rem; border-radius: 6px; background: var(--accent); color: var(--button-text); font-weight: 600; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+pre, .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+pre { margin: 0.5rem 0; padding: 0.75rem 1rem; line-height: 1.5; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+thead th { color: var(--muted); font-size: 0.8rem; vertical-align: bottom; }
+tbody th { font-weight: 400; }
+tbody tr:last-child > * { border-bottom: 0; }
+.number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 30rem) { th, td { padding: 0.45rem 0.4rem; } table { font-size: 0.82rem; } }
+summary { cursor: pointer; color: var(--accent); }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<nav>
+  <strong>HILShare</strong>
+  <a href="#try-it">Try it</a>
+  <a href="#fit">Will my code run?</a>
+  <a href="#safety">Safety</a>
+  <a href="#boards">The boards</a>
+  <a href="https://hilshare.dev">Live status</a>
+</nav>
+
+<main>
+<h1>Five dev boards on my desk. Push your code, and it runs on all of them.</h1>
+
+<p>If you maintain a <code>no_std</code> crate or an embedded C/C++ library, your CI probably stops at
+x86 or QEMU. So I plugged five boards into a Raspberry Pi 500 at home and opened them up to GitHub
+Actions. Now you can put "tested on real hardware" in your README and mean it. It's free.</p>
+
+<div class="start">
+  <a class="button" href="https://github.com/hilshare/template-rust">Start with Rust</a>
+  <a class="button" href="https://github.com/hilshare/template-cpp">Start with C or C++</a>
+  <a href="https://hilshare.dev">See the boards live</a>
+</div>
+<p class="muted">Open every day, 8 AM to 2 PM US Central time<span id="local-hours"></span>.</p>
+
+<img src="boards.jpg" width="1605" height="840" alt="The Raspberry Pi 500, the USB hub and the five dev boards on my desk">
+
+<h2 id="what-you-get">What you get</h2>
+
+<p>You write a check, in Rust or C++:</p>
+<pre><code>run.check("parse").expect(123, || parse(black_box(b"123")));</code></pre>
+<pre><code>check(run, "parse", 123, [] { return parse("123"); });</code></pre>
+
+<p>It runs once to warm up the caches, then five more times on the clock. A few minutes after your
+push, you get a pass or fail, the time on every board, and how much stack it used.</p>
+
+<a href="step-summary.png"><img src="step-summary.png" width="781" height="131" alt="A run summary on GitHub: all 5 boards passed, with the time of the fibonacci check on each board"></a>
+<p class="muted">The summary of a template run, with its one starter check.</p>
+
+<p>There's a badge for your README too. Green means your tests ran and passed on the boards. It
+doesn't mean your code has no bugs.</p>
+
+<h2 id="numbers">The numbers surprised me</h2>
+
+<p>Same five boards, two different jobs, times in milliseconds:</p>
+<div class="scroll"><table>
+<thead><tr><th>Board</th><th class="number">Sensor fusion,<br>400 updates (C++)</th><th class="number">A* path, 64×64<br>map (Rust)</th></tr></thead>
+<tbody>
+<tr><th>Nucleo-H753ZI</th><td class="number">0.37</td><td class="number">1.97</td></tr>
+<tr><th>Pico 2</th><td class="number">1.14</td><td class="number">6.98</td></tr>
+<tr><th>Nucleo-F411RE</th><td class="number">1.89</td><td class="number">12.6</td></tr>
+<tr><th>nRF52840-DK</th><td class="number">3.15</td><td class="number">21.3</td></tr>
+<tr><th>XIAO ESP32-C3</th><td class="number">33.4</td><td class="number">6.51</td></tr>
+</tbody>
+</table></div>
+
+<p>The little RISC-V XIAO has no floating-point hardware, so it's about 90 times slower than the big
+Cortex-M7 at sensor fusion. Give it integer path planning, and it beats the Pico 2 and both
+Cortex-M4 boards.</p>
+
+<p><a href="https://github.com/hilshare/examples#the-figures">All six examples</a> ·
+<a href="https://github.com/hilshare/examples/actions/runs/48814070572">The run these came from</a></p>
+
+<h2 id="try-it">Try it</h2>
+
+<ol>
+<li>Open the <a href="https://github.com/hilshare/template-rust">Rust</a> or
+<a href="https://github.com/hilshare/template-cpp">C++</a> template and hit "Use this template". The
+first push runs on all five boards.</li>
+<li>The example is a Fibonacci that's slow on purpose. Rewrite it as a loop, right in your browser,
+and watch the times drop.</li>
+<li>Swap in your own code.</li>
+</ol>
+
+<p><strong>Already have a library?</strong> Copy one folder and one workflow file into your repo, then
+add your checks. The steps are here for
+<a href="https://github.com/hilshare/template-rust#add-it-to-a-repository-you-already-have">Rust</a> and
+<a href="https://github.com/hilshare/template-cpp#add-it-to-a-repository-you-already-have">C and C++</a>.
+No sign-up, no API key, nothing to install.</p>
+
+<p>A few things I'd want to know first:</p>
+<ul>
+<li>If your code crashes, the run tries to point you at the function and line.</li>
+<li>If your app is too big for a board, you find out before it costs you a run.</li>
+<li>Pull requests from forks don't reach the boards, because GitHub gives them no sign-in token. They
+get a notice and stay green, and the boards run after the merge.</li>
+</ul>
+
+<h2 id="fit">Will my code run on it?</h2>
+
+<p><strong>Yes, if it computes something:</strong> parsers, crypto, filters, DSP, path planning,
+math.</p>
+<p><strong>No, if it needs pins:</strong> GPIO, SPI, I2C, interrupts, HALs and RTOSes won't work.
+That's the trade that lets me share the boards with strangers.</p>
+
+<h2 id="safety">Is this safe?</h2>
+
+<p><strong>For your repo:</strong> the HILShare step needs no secrets. GitHub gives it a short-lived
+token that says which repo it came from, and in the templates that step gets its own job, away from
+your build. The status page never shows your repo or your username.</p>
+<p>My service deletes your app a minute after the job ends, and the logs after two hours. Your app does
+stay in the board's flash until the next one overwrites it, and I can read it while it runs, so don't
+send me anything secret.</p>
+
+<p><strong>For my boards:</strong> your code runs as an unprivileged app on
+<a href="https://github.com/tock/tock">Tock</a>, an embedded OS written in Rust. The chip's own memory
+protection keeps it away from the flash controller and the pins. If it crashes, only your app stops.
+App memory gets wiped before the next one starts.</p>
+
+<details>
+<summary>And my home network?</summary>
+<p>The Pi asks my service for jobs, so nothing connects in to hand it one. Each board has its own
+locked-down account on the Pi, and those accounts can't open connections to my home network, apart
+from DNS. The Pi also ignores USB devices it doesn't know.</p>
+</details>
+
+<p>My build of the Tock kernel isn't public yet. Opening it is next on my list. The
+<a href="https://github.com/hilshare/action">action</a>, the templates and the
+<a href="https://github.com/hilshare/examples">examples</a> are all there to read today.</p>
+
+<h2 id="boards">The boards and the fine print</h2>
+
+<div class="scroll"><table>
+<thead><tr><th>Board</th><th>Core</th><th>Float hardware</th><th class="number">RAM for your app</th></tr></thead>
+<tbody>
+<tr><th>Nucleo-F411RE</th><td>Cortex-M4F, 100 MHz</td><td>single</td><td class="number">60 KB</td></tr>
+<tr><th>Raspberry Pi Pico 2</th><td>Cortex-M33, 150 MHz</td><td>single</td><td class="number">484 KB</td></tr>
+<tr><th>XIAO ESP32-C3</th><td>RISC-V, 160 MHz</td><td>none</td><td class="number">248 KB</td></tr>
+<tr><th>nRF52840-DK</th><td>Cortex-M4F, 64 MHz</td><td>single</td><td class="number">124 KB</td></tr>
+<tr><th>Nucleo-H753ZI</th><td>Cortex-M7, 400 MHz</td><td>double</td><td class="number">60 KB</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li>It's one Pi in my home, so sometimes it's off.</li>
+<li>You get 60 runs a day. One push to five boards uses five.</li>
+<li>Each run has 15 seconds.</li>
+<li>Outside the open hours, the service turns a run down and your check goes red. Run it again when
+the boards are open.</li>
+<li>Your GitHub account has to be 30 days old. For an organization's repo, it's the organization's age
+that counts.</li>
+<li>On a private repo, waiting in the queue uses your Actions minutes.</li>
+<li>Flash wears out, so I count every install. The Nucleo-F411RE is at about 3,000 of its rated
+10,000.</li>
+</ul>
+</main>
+
+<footer>
+Built and run by <a href="https://github.com/kmolan">Anmol Kathail</a>.<br>
+<a href="https://hilshare.dev">Live boards</a> ·
+<a href="https://github.com/hilshare">GitHub</a> ·
+<a href="https://github.com/orgs/hilshare/discussions">Discussions</a> ·
+<a href="https://github.com/hilshare/action/blob/main/TERMS.md">Terms</a> ·
+<a href="https://github.com/hilshare/.github/blob/main/SECURITY.md">Security</a>
+</footer>
+
+<script>
+// The open hours in the visitor's time zone. No network request.
+(() => {
+  const zone = "America/Chicago";
+  const now = new Date();
+  const part = {};
+  for (const { type, value } of new Intl.DateTimeFormat("en-US", {
+    timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric",
+  }).formatToParts(now)) part[type] = Number(value);
+  const wall = Date.UTC(part.year, part.month - 1, part.day, part.hour, part.minute, part.second);
+  const offset = Math.round((wall - now.getTime()) / 60000) * 60000;
+  if (offset === -now.getTimezoneOffset() * 60000) return;
+  const local = (hour) =>
+    new Date(Date.UTC(part.year, part.month - 1, part.day, hour) - offset)
+      .toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  document.getElementById("local-hours").textContent = ` (${local(8)} to ${local(14)} for you)`;
+})();
+</script>
+</body>
+</html>
