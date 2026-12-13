@@ -99,21 +99,6 @@ over 1,400 runs so far.</p>
 
 <img src="boards.jpg" width="1605" height="840" alt="The Raspberry Pi 500, the USB hub and the five dev boards on my desk">
 
-<h2 id="what-you-get">What you get</h2>
-
-<p>You write a check, in Rust or C++:</p>
-<pre><code>run.check("parse").expect(123, || parse(black_box(b"123")));</code></pre>
-<pre><code>check(run, "parse", 123, [] { return parse("123"); });</code></pre>
-
-<p>It runs once to warm up the caches, then five more times on the clock. A few minutes after your
-push, you get a pass or fail, the time on every board, and how much stack it used.</p>
-
-<a href="step-summary.png"><img src="step-summary.png" width="781" height="131" alt="A run summary on GitHub: all 5 boards passed, with the time of the fibonacci check on each board"></a>
-<p class="muted">The summary of a template run, with its one starter check.</p>
-
-<p>There's a badge for your README too. Green means your tests ran and passed on the boards. It
-doesn't mean your code has no bugs.</p>
-
 <h2 id="try-it">Try it</h2>
 
 <ol>
@@ -142,6 +127,21 @@ and limit.</p>
 <li>Pull requests from forks don't reach the boards, because GitHub gives them no sign-in token. They
 get a notice and stay green, and the boards run after the merge.</li>
 </ul>
+
+<h2 id="what-you-get">What you get</h2>
+
+<p>You write a check, in Rust or C++:</p>
+<pre><code>run.check("parse").expect(123, || parse(black_box(b"123")));</code></pre>
+<pre><code>check(run, "parse", 123, [] { return parse("123"); });</code></pre>
+
+<p>It runs once to warm up the caches, then five more times on the clock. A few minutes after your
+push, you get a pass or fail, the time on every board, and how much stack it used.</p>
+
+<a href="step-summary.png"><img src="step-summary.png" width="781" height="131" alt="A run summary on GitHub: all 5 boards passed, with the time of the fibonacci check on each board"></a>
+<p class="muted">The summary of a template run, with its one starter check.</p>
+
+<p>There's a badge for your README too. Green means your tests ran and passed on the boards. It
+doesn't mean your code has no bugs.</p>
 
 <h2 id="fit">Will my code run on it?</h2>
 
